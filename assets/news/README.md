@@ -345,3 +345,11 @@
 - Textgrundlage: Burgs geliefertes Interviewtranskript. Keine neue Hoerbewertung. Name, Ort und Datum des geheimen Festivals werden nicht genannt.
 - Datenschutz: lokales Vorschaubild, keine externen Bilder, kein Embed und kein Video-Autoload. YouTube erst nach bewusstem Klick; Datenschutzhinweis direkt an der Karte.
 - Status: am 01.11.2026 von Burg zur Veroeffentlichung freigegeben.
+
+## soko-mettigel-modus-ueberleben-interview.png
+
+- Quelle: von Burg bereitgestelltes RandaleFUNK-Thumbnail `to-do_und_temporär/sokomettigel_Rohling_Thumb.png`.
+- Verwendung: Ticker-Karte `news-soko-mettigel-modus-ueberleben` zum Interview über „Modus Überleben“.
+- Ausgabe: Original unverändert als lokales PNG übernommen, 1034 × 587 Pixel.
+- Bild und Videobutton: https://www.youtube.com/watch?v=eEccIsmndK0
+- Datenschutz: lokales Vorschaubild. Bild und Videobutton öffnen YouTube erst beim Klick.
