@@ -195,6 +195,7 @@ function rf_poll_ensure_schema(PDO $pdo): void
     rf_poll_seed_monthly_september_2026($pdo);
     rf_poll_seed_monthly_october_2026($pdo);
     rf_poll_append_october_2026_bonus($pdo);
+    rf_poll_seed_monthly_november_2026($pdo);
 }
 
 function rf_poll_seed(PDO $pdo, string $slug, string $title, string $question, bool $isActive, array $options): void
@@ -686,6 +687,59 @@ function rf_poll_seed_monthly_october_2026(PDO $pdo): void
         'Ignite - Still Wide Awake',
         'The Interrupters - Warrior Spirit',
     ], true, 14, $startsAt);
+}
+
+function rf_poll_seed_monthly_november_2026(PDO $pdo): void
+{
+    $albumPoll = rf_poll_monthly_by_period($pdo, 2026, 11, 'album_ep');
+    $singlePoll = rf_poll_monthly_by_period($pdo, 2026, 11, 'single_song');
+    if (isset($albumPoll['starts_at'], $singlePoll['starts_at'])) {
+        return;
+    }
+
+    // Public endpoints can reach the seed concurrently during the rollout.
+    $lockName = "CONCAT('rf_monthly_nov_2026:', MD5(DATABASE()))";
+    if ((int) $pdo->query("SELECT GET_LOCK($lockName, 5)")->fetchColumn() !== 1) {
+        return;
+    }
+
+    try {
+        $pdo->beginTransaction();
+        $startsAt = new DateTimeImmutable('now');
+
+        rf_poll_seed_monthly_options($pdo, 2026, 11, 'album_ep', [
+            'RATTRAP - Pressure of Life',
+            'Spilf - Trio',
+            'ill! - Fastcore aus der ersten Welt',
+            'The Pill - I Need To Be A Weapon',
+            'Spanish Love Songs - Future Nausea',
+            'Petra Buchholz - Eine andere Stadt',
+            'In Schwerer See - Weiter',
+            'Abwärts - Was die Welt jetzt braucht (Live)',
+            'Disfear - The Last Nail',
+            'Palma - das Krach',
+        ], true, RF_MONTHLY_DURATION_DAYS, $startsAt);
+
+        rf_poll_seed_monthly_options($pdo, 2026, 11, 'single_song', [
+            'SoKo Mettigel - Frohes Fest',
+            'Torpedo Mayer - Alles Gold 7:13',
+            'The Interrupters - Back From The Dead',
+            'Kings Of Decay - Rising Through The Noise',
+            'Talco - Ultima Notte',
+            'Attic Stories - Lover / Loser',
+            'Ignite - Dissonate',
+            'Leto - Zucken',
+            'Pascow feat. SamKat - Big Pump Goes My Heart',
+            'urbandoned. feat. Trinkheroin - Straßen',
+        ], true, RF_MONTHLY_DURATION_DAYS, $startsAt);
+
+        $pdo->commit();
+    } finally {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+        $pdo->query("SELECT RELEASE_LOCK($lockName)");
+    }
 }
 
 function rf_poll_append_october_2026_bonus(PDO $pdo): void
