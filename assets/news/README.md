@@ -353,3 +353,14 @@
 - Ausgabe: Original unverändert als lokales PNG übernommen, 1034 × 587 Pixel.
 - Bild und Videobutton: https://www.youtube.com/watch?v=eEccIsmndK0
 - Datenschutz: lokales Vorschaubild. Bild und Videobutton öffnen YouTube erst beim Klick.
+
+## heavy-crisis-merch-liste-video.webp
+
+- Quelle: Burgs bereitgestelltes finales Thumbnail `C:/Users/Nachfahre/Documents/RandaleFUNK/Aufnahmen/1_Alles_Moegliche/Thumb_liste.png`.
+- Verwendung: Ticker-Karte `news-heavy-crisis-merch-liste`, kurze Ankuendigung von Burgs Meinungsvideo zur Heavy-Crisis-Merch-Liste.
+- Bild und Videobutton: https://www.youtube.com/watch?v=scHUgZWi5AE
+- Bearbeitung: proportional auf 1600 Pixel Breite verkleinert, als WebP gespeichert; Motiv und Text unveraendert, kein Beschnitt.
+- Datenschutz: lokales Vorschaubild, kein Embed, keine externen Video-Bilder und kein automatischer Abruf von YouTube. Datenschutzhinweis vor dem Videobutton.
+- Textgrundlage: Burgs gelieferter Entwurf. Die Zahl 628 und die 23 Seiten beziehen sich ausdruecklich auf seine Fassung; nicht als fuer jede kursierende Version bestaetigt dargestellt.
+- Quellenpruefung am 12.12.2026: Veranstaltungsort und Datum durch https://www.tv-club-leipzig.de/heavy-crisis-festival-am-11-12-12-26/; Klarofix-Debatte 1998 durch https://20jahre.conne-island.de/dokumente.htm. Keine pauschale Bestaetigung saemtlicher Listenbegruendungen oder Liedinterpretationen.
+- Status: von Burg am 12.12.2026 zur Veröffentlichung freigegeben.
