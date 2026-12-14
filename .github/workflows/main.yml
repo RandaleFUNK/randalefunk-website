@@ -8,15 +8,35 @@ on:
         required: true
         type: string
 
+permissions:
+  contents: read
+
+concurrency:
+  group: randalefunk-website-deploy
+  cancel-in-progress: false
+
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/main'
+    environment: randalefunk-hosting
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           ref: ${{ inputs.deploy_ref }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Confirm release is from trusted main history
+        env:
+          RELEASE: ${{ inputs.deploy_ref }}
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE" =~ ^[a-f0-9]{40}$ ]]
+          test "$(git rev-parse HEAD)" = "$RELEASE"
+          git merge-base --is-ancestor HEAD origin/main
 
       - name: Validate required deployment secrets
         env:
@@ -92,11 +112,24 @@ jobs:
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
           FTP_TARGET_DIR: ${{ secrets.FTP_TARGET_DIR }}
+          VERIFIED_WEBSITE_ROOT: ${{ vars.RANDALEFUNK_SFTP_ROOT }}
+          PINNED_HOSTS: ${{ vars.DEPLOY_KNOWN_HOSTS }}
         run: |
           set -euo pipefail
+          expected="$VERIFIED_WEBSITE_ROOT"
+          if ! [[ "$expected" =~ ^(/[A-Za-z0-9_-][A-Za-z0-9_.-]*)+$ ]] ||
+             [[ "${FTP_TARGET_DIR%/}" != "$expected" || -z "$PINNED_HOSTS" ]]; then
+            echo "Website root or SFTP host key is unverified."
+            exit 1
+          fi
+          umask 077
+          printf '%s\n' "$PINNED_HOSTS" > "$RUNNER_TEMP/randalefunk-known-hosts"
+          test ! -e deploy/vinyl-manager && test ! -L deploy/vinyl-manager
           lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "sftp://$FTP_SERVER" <<EOF
-          set sftp:auto-confirm yes
-          mirror -R --verbose --only-newer deploy/ "$FTP_TARGET_DIR"
+          set cmd:fail-exit yes
+          set sftp:auto-confirm no
+          set sftp:connect-program "ssh -a -x -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$RUNNER_TEMP/randalefunk-known-hosts"
+          mirror -R --only-newer --exclude-glob=vinyl-manager/ --exclude-glob=vinyl-manager/** deploy/ "$expected"
           bye
           EOF
 
