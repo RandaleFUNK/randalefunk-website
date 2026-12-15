@@ -428,3 +428,7 @@ Neue Sticker gehoeren grundsaetzlich hier hinein, nicht verteilt in `assets/news
 - Mit OpenAI ImageGen als transparenter PNG-Sticker erzeugt.
 - Randalf sitzt mit altem Kassettenrekorder und Kabelmikrofon auf einem Flightcase; ein Stück Bandsalat liegt um seinen Boot.
 - Verwendung: Vorschaukachel, Review und Randalf-Stickerarchiv.
+
+## randalf-sikk-likkz-no-scene-sticker.png
+
+- Transparenter ImageGen-Sticker nach der bestehenden Randalf-Referenz: E-Gitarre und Kabelsalat. Verwendung: Review, Vorschaukacheln und Stickerarchiv.

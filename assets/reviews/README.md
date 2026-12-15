@@ -156,3 +156,7 @@
 - `bunker-chaos-blau-und-dicht.png`
 - Quelle: `to-do_und_temporär/Bunker_Chaos/Front Cover.png`
 - Von BUNKER CHAOS bereitgestelltes Cover zu `Blau & dicht`.
+
+## sikk-likkz-no-scene-cover.jpg
+
+- Offizielles EP-Artwork, identisch mit dem Motiv im Musikplayer der Bandwebsite. Quelle: https://music.apple.com/de/album/no-scene-ep/6806678626. JPEG (3000 × 3000) unverändert übernommen. Verwendung: Review und Social-Metadaten.
