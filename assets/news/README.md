@@ -354,6 +354,16 @@
 - Bild und Videobutton: https://www.youtube.com/watch?v=eEccIsmndK0
 - Datenschutz: lokales Vorschaubild. Bild und Videobutton öffnen YouTube erst beim Klick.
 
+## fornhorst-glueckwunsch-video.webp
+
+- Quelle: Burgs finales, für diese NEWS bereitgestelltes RandaleFUNK-Thumbnail `thumbfornhorst-1.png`.
+- Verwendung: `news-fornhorst-glueckwunsch`, Videoankündigung zu „¡Glückwunsch!“ im Format „Burg auf Platte“.
+- Ausgabe: proportional auf 1600 × 816 Pixel verkleinertes WebP; Motiv und Beschriftung unverändert, nichts beschnitten.
+- Bild und Videobutton: https://www.youtube.com/watch?v=TXR-I3d9Uzk
+- Datenschutz: lokal gespeichertes Vorschaubild, kein Embed, keine externen Vorschaubilder und kein automatischer YouTube-Abruf. Erst Klick auf Bild oder Button öffnet YouTube; Hinweis und Datenschutzerklärung direkt an der Karte. Statistik unverändert.
+- Textgrundlage: Burgs Album-Notizen und finales Thumbnail; keine unabhängige neue Hörbewertung. Band: https://fornhorst.de/ – Album: https://fornhorst.bandcamp.com/album/gl-ckwunsch
+- Status: von Burg ausdrücklich zur Veröffentlichung freigegeben.
+
 ## heavy-crisis-merch-liste-video.webp
 
 - Quelle: Burgs bereitgestelltes finales Thumbnail `C:/Users/Nachfahre/Documents/RandaleFUNK/Aufnahmen/1_Alles_Moegliche/Thumb_liste.png`.
